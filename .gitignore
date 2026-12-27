@@ -6,6 +6,9 @@
 # Node dependencies
 node_modules/
 
+# Legacy prototypes include embedded credentials and should not be re-added.
+All Prev codes/
+
 # Local secrets
 .env
 .env.*

@@ -130,6 +130,14 @@ python CODES/attendance_portal/app.py
 
 Then open **[http://127.0.0.1:5000](http://127.0.0.1:5000)**. Stop the development server with `Ctrl+C`.
 
+For local secrets and settings, copy the example file and edit the copy:
+
+```bash
+cp .env.example .env
+```
+
+In PowerShell, use `Copy-Item .env.example .env`. Set a private random `SECRET_KEY` in `.env`; never commit `.env` or paste its contents into an issue or chat. The root `.gitignore` excludes it. On Render, configure secrets in the service environment instead; the Blueprint generates `SECRET_KEY` automatically.
+
 ## First-Run Checklist
 
 1. Create the first administrator account. No default username or password is provided.
@@ -159,7 +167,7 @@ Render builds from a GitHub repository, so commit and push the source before cre
 
 ## Configuration
 
-All settings are optional for local development. Set a persistent secret before deployment.
+The app loads `.env` automatically for local development. All settings are optional locally; set a persistent secret for deployment. Render receives its settings from the Blueprint/service environment.
 
 | Variable | Purpose | Default |
 | --- | --- | --- |
@@ -168,12 +176,12 @@ All settings are optional for local development. Set a persistent secret before 
 | `COOKIE_SECURE` | Set to `1` to mark session cookies HTTPS-only | `0` |
 | `FLASK_DEBUG` | Set to `1` for local debugging only | Disabled |
 
-Example for PowerShell:
+Example local `.env` file (replace the secret with a private random value):
 
-```powershell
-$env:SECRET_KEY = "replace-with-a-long-random-secret"
-$env:COOKIE_SECURE = "1" # Only when serving over HTTPS
-& .\.venv\Scripts\python.exe .\CODES\attendance_portal\app.py
+```dotenv
+SECRET_KEY=replace-with-a-long-random-secret
+DATABASE_PATH=CODES/attendance_portal/instance/attendance.sqlite3
+COOKIE_SECURE=0
 ```
 
 Without `SECRET_KEY`, each restart creates a new key and signs out existing sessions. Never put a real secret in the README or commit it to source control.
@@ -206,7 +214,7 @@ The workflow suite covers setup, registration, geofence decisions, check-in/out 
 │       └── instance/                 # Local SQLite database, created at runtime
 ```
 
-Earlier face-recognition, GPS, and geofence experiments remain in the original workspace, but are intentionally excluded from this clean deployment repository. They are not part of the active portal, use different data models, and need a separate review for credentials and personal data before they can be published. See the [application guide](CODES/attendance_portal/README.md) for app-specific instructions.
+Earlier face-recognition, GPS, and geofence experiments are also present in this repository from prior work. They are not part of the active portal, use different data models, and need a separate review for credentials and personal data. See the [application guide](CODES/attendance_portal/README.md) for app-specific instructions.
 
 ## Limitations and Safety
 

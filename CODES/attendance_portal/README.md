@@ -35,6 +35,8 @@ python CODES/attendance_portal/app.py
 
 Open **http://127.0.0.1:5000**. Flask creates the SQLite database automatically at `CODES/attendance_portal/instance/attendance.sqlite3`.
 
+For local configuration, copy `.env.example` to `.env` at the repository root and edit it with a private `SECRET_KEY`. The app loads that file automatically. `.env` is ignored by Git; never commit it. On Render, use service environment variables instead.
+
 ## First Run
 
 1. Create the first administrator account on the setup page. There are no default credentials.
@@ -59,7 +61,7 @@ Open **http://127.0.0.1:5000**. Flask creates the SQLite database automatically 
 | `COOKIE_SECURE` | Set to `1` when the app is served over HTTPS. | `0` |
 | `FLASK_DEBUG` | Set to `1` for local development debugging only. | Disabled |
 
-Without a configured `SECRET_KEY`, the app generates a new key each time it starts, which invalidates existing sessions after a restart. This default is convenient for local use, not deployment.
+Without a configured `SECRET_KEY`, the app generates a new key each time it starts, which invalidates existing sessions after a restart. This default is convenient for local use, not deployment. Store local values in the ignored root `.env`; configure deployed values in Render's environment settings.
 
 ## Tests
 

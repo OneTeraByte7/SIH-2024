@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Create account{% endblock %}
+{% block content %}
+<section class="auth-layout">
+    <div class="auth-aside"><div class="eyebrow">FIELD OPERATIONS / TEAM</div><h1>Good work deserves a good record.</h1><p>Create an employee account to check in, check out, and manage leave requests.</p><div class="auth-coordinate">TEAM MEMBER<br>EMPLOYEE ACCESS</div></div>
+    <div class="auth-panel"><div class="eyebrow">TEAM ACCESS</div><h2>Create account</h2>
+        <form method="post" class="form-stack"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label>Full name<input name="name" autocomplete="name" required maxlength="100"></label><label>Username<input name="username" autocomplete="username" required minlength="3" maxlength="60"></label><label>Password<input type="password" name="password" autocomplete="new-password" required minlength="10"></label><button class="button primary" type="submit">Create account <span aria-hidden="true">→</span></button></form>
+        <p class="form-foot">Already registered? <a href="{{ url_for('login') }}">Sign in</a></p>
+    </div>
+</section>
+{% endblock %}

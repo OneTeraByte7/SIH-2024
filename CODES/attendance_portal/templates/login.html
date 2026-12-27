@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Sign in{% endblock %}
+{% block content %}
+<section class="auth-layout">
+    <div class="auth-aside"><div class="eyebrow">FIELD OPERATIONS / ATTENDANCE</div><h1>Start the shift with a clear signal.</h1><p>Location-aware attendance for teams working beyond the office walls.</p><div class="auth-coordinate">LIVE CHECK-IN<br>VERIFIED BY LOCATION</div></div>
+    <div class="auth-panel"><div class="eyebrow">WELCOME BACK</div><h2>Sign in</h2><p class="muted">Use your team account to continue.</p>
+        <form method="post" class="form-stack"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label>Username<input name="username" autocomplete="username" required autofocus></label><label>Password<input type="password" name="password" autocomplete="current-password" required></label><button class="button primary" type="submit">Sign in <span aria-hidden="true">→</span></button></form>
+        <p class="form-foot">New to the team? <a href="{{ url_for('register') }}">Create an employee account</a></p>
+    </div>
+</section>
+{% endblock %}

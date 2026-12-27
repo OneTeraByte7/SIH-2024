@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Initial setup{% endblock %}
+{% block content %}
+<section class="auth-layout">
+    <div class="auth-aside"><div class="eyebrow">FIELD OPERATIONS / SETUP</div><h1>One place to keep the day moving.</h1><p>Create the first administrator account to configure your attendance area. Employees can register from the sign-in page.</p><div class="auth-coordinate">18° 31' 12.0" N<br>73° 51' 24.0" E</div></div>
+    <div class="auth-panel"><div class="eyebrow">FIRST RUN</div><h2>Create administrator</h2><p class="muted">This page is disabled once an administrator exists.</p>
+        <form method="post" class="form-stack"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label>Full name<input name="name" autocomplete="name" required maxlength="100"></label><label>Username<input name="username" autocomplete="username" required minlength="3" maxlength="60"></label><label>Password<input type="password" name="password" autocomplete="new-password" required minlength="10"></label><button class="button primary" type="submit">Create administrator <span aria-hidden="true">→</span></button></form>
+    </div>
+</section>
+{% endblock %}

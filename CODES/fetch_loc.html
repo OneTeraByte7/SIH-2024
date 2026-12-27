@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Geofence with Location Access</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <style>
+        #mapid { height: 100vh; }
+    </style>
+</head>
+<body>
+    <div id="mapid"></div>
+
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <script>
+        // Initialize the map and set its view
+        var map = L.map('mapid').setView([18.5204, 73.8567], 10);  // Default center (Pune, Maharashtra)
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '© OpenStreetMap contributors'
+        }).addTo(map);
+
+        // Request user's location
+        function requestLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(success, error);
+            } else {
+                alert("Geolocation is not supported by this browser.");
+            }
+        }
+
+        function success(position) {
+            var lat = position.coords.latitude;
+            var lon = position.coords.longitude;
+            var radius = 1000;
+            map.setView([lat, lon], 13);
+            L.circle([lat, lon], {radius: radius}).addTo(map);
+            
+            // Send the location to the server
+            fetch('/location', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({lat: lat, lon: lon})
+            }).then(response => response.json())
+              .then(data => {
+                  if (data.status === 'success') {
+                      alert("Location stored successfully!");
+                  } else {
+                      alert("Failed to store location.");
+                  }
+              });
+        }
+
+        function error() {
+            alert("Unable to retrieve your location. Please allow location access.");
+        }
+
+        // Trigger location request
+        requestLocation();
+    </script>
+</body>
+</html>

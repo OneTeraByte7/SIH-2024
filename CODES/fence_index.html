@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Check-In App</title>
+</head>
+<body>
+    <button id="checkinBtn">Check-In</button>
+    <div id="output"></div>
+
+    <script>
+        document.getElementById("checkinBtn").onclick = function() {
+            navigator.geolocation.getCurrentPosition(function(position) {
+                const postData = {
+                    latitude: position.coords.latitude,
+                    longitude: position.coords.longitude
+                };
+
+                fetch('/checkin', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(postData)
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.within_geofence) {
+                        document.getElementById("output").innerHTML = `<p>Coordinates: ${data.coordinates}</p><img src="${data.map_image}" alt="Map Image">`;
+                    } else {
+                        document.getElementById("output").innerHTML = `<p>Coordinates: ${data.coordinates}</p><p>Outside Geofence</p>`;
+                    }
+                });
+            });
+        };
+    </script>
+</body>
+</html>

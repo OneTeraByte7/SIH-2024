@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Get User Location</title>
+</head>
+<body>
+    <button onclick="getLocation()">Get My Location</button>
+    <div id="location"></div>
+
+    <script>
+        // Geofence center coordinates and radius (meters)
+        var geofenceLat = 18.5204; // Pune, Maharashtra
+        var geofenceLon = 73.8567;
+        var geofenceRadius = 1000; // 1 kilometer
+
+        function getLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(showPosition, showError);
+            } else {
+                document.getElementById("location").innerHTML = "Geolocation is not supported by this browser.";
+            }
+        }
+
+        function showPosition(position) {
+            var userLat = position.coords.latitude;
+            var userLon = position.coords.longitude;
+            var distance = calculateDistance(userLat, userLon, geofenceLat, geofenceLon);
+
+            var message = "Latitude: " + userLat + "<br>Longitude: " + userLon + "<br>";
+            if (distance <= geofenceRadius) {
+                message += "You are inside the geofence.";
+            } else {
+                message += "You are outside the geofence.";
+            }
+            document.getElementById("location").innerHTML = message;
+        }
+
+        function showError(error) {
+            switch(error.code) {
+                case error.PERMISSION_DENIED:
+                    document.getElementById("location").innerHTML = "User denied the request for Geolocation.";
+                    break;
+                case error.POSITION_UNAVAILABLE:
+                    document.getElementById("location").innerHTML = "Location information is unavailable.";
+                    break;
+                case error.TIMEOUT:
+                    document.getElementById("location").innerHTML = "The request to get user location timed out.";
+                    break;
+                case error.UNKNOWN_ERROR:
+                    document.getElementById("location").innerHTML = "An unknown error occurred.";
+                    break;
+            }
+        }
+
+        // Function to calculate the distance between two coordinates (in meters)
+        function calculateDistance(lat1, lon1, lat2, lon2) {
+            var R = 6371000; // Radius of the Earth in meters
+            var dLat = (lat2 - lat1) * (Math.PI / 180);
+            var dLon = (lon2 - lon1) * (Math.PI / 180);
+            var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                    Math.cos(lat1 * (Math.PI / 180)) * Math.cos(lat2 * (Math.PI / 180)) *
+                    Math.sin(dLon / 2) * Math.sin(dLon / 2);
+            var c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+            var distance = R * c;
+            return distance;
+        }
+    </script>
+</body>
+</html>

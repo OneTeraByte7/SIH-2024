@@ -16,5 +16,5 @@ services:
         generateValue: true
       - key: DATABASE_PATH
         value: /var/data/attendance.sqlite3
-      - key: COOKIE_SECURE
+      - key: COOKIE_SECURED
         value: "1"

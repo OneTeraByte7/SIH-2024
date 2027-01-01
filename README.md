@@ -31,11 +31,48 @@ Fieldclock is a small-team attendance and leave portal for work performed at a k
 | Review personal attendance | View team attendance records | SQLite, initialized automatically |
 | Submit leave and track status | Approve or reject leave | Responsive HTML, CSS, and JavaScript |
 
+## Screenshots
+
+### Employee experience
+
+<p align="center">
+  <img src="docs/screenshots/Screenshot%202027-01-01%20124947.png" alt="Employee attendance overview" width="49%">
+  <img src="docs/screenshots/Screenshot%202027-01-01%20125005.png" alt="Employee attendance history" width="49%">
+</p>
+
+<p align="center">
+  <strong>Employee overview</strong> &nbsp;&nbsp; | &nbsp;&nbsp; <strong>Attendance history</strong>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/Screenshot%202027-01-01%20125026.png" alt="Employee leave request page" width="49%">
+</p>
+
+<p align="center"><strong>Leave requests</strong></p>
+
+### Administrator experience
+
+<p align="center">
+  <img src="docs/screenshots/Screenshot%202027-01-01%20125114.png" alt="Administrator dashboard" width="49%">
+  <img src="docs/screenshots/Screenshot%202027-01-01%20125136.png" alt="Administrator leave inbox" width="49%">
+</p>
+
+<p align="center">
+  <strong>Administrator dashboard</strong> &nbsp;&nbsp; | &nbsp;&nbsp; <strong>Leave inbox</strong>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/Screenshot%202027-01-01%20125300.png" alt="Geofence configuration map" width="49%">
+</p>
+
+<p align="center"><strong>Geofence configuration</strong></p>
+
 <details>
 <summary><strong>Contents</strong></summary>
 
 - [Use case](#use-case)
 - [Features](#features)
+- [Screenshots](#screenshots)
 - [How it works](#how-it-works)
 - [Quick start](#quick-start)
 - [First-run checklist](#first-run-checklist)
